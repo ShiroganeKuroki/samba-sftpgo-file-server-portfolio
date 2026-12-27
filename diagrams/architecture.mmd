@@ -1,0 +1,35 @@
+flowchart LR
+    subgraph CLIENTS["CLIENT DEVICES"]
+        PC["Windows / Linux PC<br/>File Explorer"]
+        BROWSER["Browser / Android<br/>SFTPGo Web Client"]
+    end
+
+    subgraph ACCESS["ACCESS NETWORKS"]
+        ZT["ZeroTier<br/>Private overlay network"]
+        CF["Cloudflare DNS + Proxy<br/>files.prakerinsambaf.my.id<br/>Full (strict) rule active"]
+    end
+
+    subgraph VPS["UBUNTU SERVER 22.04.5 LTS / VPS"]
+        SAMBA["Samba 4.15.13<br/>SMB / TCP 445<br/>Share: [fileshare]"]
+        NGINX["Nginx 1.18.0<br/>TCP 80 / 443<br/>Let's Encrypt origin TLS"]
+        SFTPGO["SFTPGo 2.8.0<br/>127.0.0.1:8080<br/>Web file management"]
+        STORAGE[("/srv/fileshare<br/>Shared storage directory")]
+    end
+
+    PC --> ZT -->|"SMB / TCP 445"| SAMBA
+    BROWSER -->|"HTTPS"| CF
+    CF -->|"HTTPS to origin<br/>Full (strict)"| NGINX
+    NGINX -->|"HTTP localhost<br/>127.0.0.1:8080"| SFTPGO
+    SAMBA --> STORAGE
+    SFTPGO --> STORAGE
+
+    classDef client fill:#142f4c,stroke:#477ba8,color:#f4f8ff
+    classDef private fill:#10392f,stroke:#35b98a,color:#f4f8ff
+    classDef web fill:#22284f,stroke:#8179d5,color:#f4f8ff
+    classDef service fill:#143553,stroke:#4a9edb,color:#f4f8ff
+    classDef storage fill:#282956,stroke:#a08df0,color:#f4f8ff
+    class PC,BROWSER client
+    class ZT,SAMBA private
+    class CF web
+    class NGINX,SFTPGO service
+    class STORAGE storage

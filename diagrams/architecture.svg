@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000" role="img" aria-labelledby="title desc">
+<title id="title">Samba and SFTPGo integrated file server architecture</title>
+<desc id="desc">Architecture diagram of an Ubuntu 22.04.5 VPS. Windows and Linux clients access Samba over ZeroTier and SMB TCP 445. Browser clients access SFTPGo through Cloudflare Full strict, Nginx, and the local SFTPGo web service. Both services use the shared directory slash srv slash fileshare.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#071525"/>
+    <stop offset="0.55" stop-color="#0b1d33"/>
+    <stop offset="1" stop-color="#102a45"/>
+  </linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#112a44"/>
+    <stop offset="1" stop-color="#0d2138"/>
+  </linearGradient>
+  <linearGradient id="serverPanel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#102c47"/>
+    <stop offset="1" stop-color="#0b1d32"/>
+  </linearGradient>
+  <linearGradient id="storage" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#282956"/>
+    <stop offset="1" stop-color="#1b2346"/>
+  </linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+    <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity=".25"/>
+  </filter>
+  <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M0 0 L0 6 L9 3 Z" fill="#4dd6a0"/>
+  </marker>
+  <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M0 0 L0 6 L9 3 Z" fill="#61b9ff"/>
+  </marker>
+  <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M0 0 L0 6 L9 3 Z" fill="#ad9bff"/>
+  </marker>
+  <style>
+    .mainTitle { font: 700 38px Inter, Segoe UI, Arial, sans-serif; fill: #f4f8ff; letter-spacing: .2px; }
+    .subtitle { font: 400 18px Inter, Segoe UI, Arial, sans-serif; fill: #a9bfd5; }
+    .panelTitle { font: 700 19px Inter, Segoe UI, Arial, sans-serif; fill: #edf5ff; letter-spacing: 1.4px; }
+    .panelHint { font: 400 13px Inter, Segoe UI, Arial, sans-serif; fill: #829db7; }
+    .cardTitle { font: 700 19px Inter, Segoe UI, Arial, sans-serif; fill: #f4f8ff; }
+    .cardSub { font: 400 15px Inter, Segoe UI, Arial, sans-serif; fill: #c2d4e7; }
+    .cardMeta { font: 400 13px Inter, Segoe UI, Arial, sans-serif; fill: #8faac4; }
+    .chipText { font: 700 11px Inter, Segoe UI, Arial, sans-serif; letter-spacing: 1px; }
+    .connectorLabel { font: 700 12px Inter, Segoe UI, Arial, sans-serif; fill: #b9cde0; }
+    .footerText { font: 400 13px Inter, Segoe UI, Arial, sans-serif; fill: #91a9c1; }
+    .clientPanel { fill: url(#panel); stroke: #315471; stroke-width: 1.5; }
+    .accessPanel { fill: url(#panel); stroke: #315471; stroke-width: 1.5; }
+    .serverPanel { fill: url(#serverPanel); stroke: #3c7395; stroke-width: 2; stroke-dasharray: 9 7; }
+    .clientCard { fill: #142f4c; stroke: #477ba8; stroke-width: 1.5; }
+    .privateCard { fill: #10392f; stroke: #35b98a; stroke-width: 1.7; }
+    .edgeCard { fill: #22284f; stroke: #8179d5; stroke-width: 1.7; }
+    .sambaCard { fill: #103a36; stroke: #3dc49b; stroke-width: 1.7; }
+    .nginxCard { fill: #143553; stroke: #4a9edb; stroke-width: 1.7; }
+    .sftpCard { fill: #202b50; stroke: #8d82e8; stroke-width: 1.7; }
+    .storageCard { fill: url(#storage); stroke: #a08df0; stroke-width: 2; }
+    .flowPrivate { fill: none; stroke: #4dd6a0; stroke-width: 4; marker-end: url(#arrowGreen); stroke-linecap: round; stroke-linejoin: round; }
+    .flowWeb { fill: none; stroke: #61b9ff; stroke-width: 4; marker-end: url(#arrowBlue); stroke-linecap: round; stroke-linejoin: round; }
+    .flowApp { fill: none; stroke: #ad9bff; stroke-width: 4; marker-end: url(#arrowPurple); stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+</defs>
+
+<rect width="1800" height="1000" fill="url(#bg)"/>
+<circle cx="1650" cy="50" r="230" fill="#1b4b70" opacity=".12"/>
+<circle cx="80" cy="950" r="230" fill="#1b6b68" opacity=".08"/>
+
+<!-- Header -->
+<text x="60" y="78" class="mainTitle">SAMBA + SFTPGO</text>
+<text x="60" y="112" class="subtitle">Integrated File Server Architecture · Ubuntu Server 22.04.5 LTS · VPS</text>
+
+<rect x="1190" y="48" width="230" height="42" rx="21" fill="#12392f" stroke="#2a9e78"/>
+<circle cx="1215" cy="69" r="5" fill="#55dda6"/>
+<text x="1230" y="74" class="chipText" fill="#8ae6c0">SERVICES ACTIVE</text>
+
+<rect x="1440" y="48" width="300" height="42" rx="21" fill="#24264f" stroke="#706ac4"/>
+<circle cx="1465" cy="69" r="5" fill="#ad9bff"/>
+<text x="1480" y="74" class="chipText" fill="#c5bdff">CLOUDFLARE FULL (STRICT)</text>
+
+<!-- Panels -->
+<rect x="55" y="175" width="300" height="640" rx="22" class="clientPanel" filter="url(#shadow)"/>
+<rect x="385" y="175" width="360" height="640" rx="22" class="accessPanel" filter="url(#shadow)"/>
+<rect x="775" y="175" width="970" height="640" rx="22" class="serverPanel" filter="url(#shadow)"/>
+
+<text x="85" y="220" class="panelTitle">01 / CLIENTS</text>
+<text x="85" y="246" class="panelHint">Devices accessing the file server</text>
+
+<text x="415" y="220" class="panelTitle">02 / ACCESS NETWORKS</text>
+<text x="415" y="246" class="panelHint">Private path and public web edge</text>
+
+<text x="815" y="220" class="panelTitle">03 / UBUNTU SERVER</text>
+<text x="815" y="246" class="panelHint">VPS services · Ubuntu 22.04.5 LTS</text>
+
+<!-- Connectors behind the cards -->
+<path d="M325 402 H420" class="flowPrivate"/>
+<path d="M710 402 H820" class="flowPrivate"/>
+<path d="M1120 402 H1240 V500 H1380" class="flowPrivate"/>
+
+<path d="M325 642 H420" class="flowWeb"/>
+<path d="M710 642 H820" class="flowWeb"/>
+<path d="M1025 642 H1060" class="flowApp"/>
+<path d="M1300 642 H1345 V590 H1380" class="flowApp"/>
+
+<!-- Client cards -->
+<rect x="85" y="325" width="240" height="155" rx="17" class="clientCard"/>
+<circle cx="119" cy="363" r="17" fill="#214c70"/>
+<path d="M108 357 H130 V371 H108 Z M115 375 H123 M119 371 V375" fill="none" stroke="#a9d9ff" stroke-width="2" stroke-linecap="round"/>
+<text x="147" y="361" class="cardTitle">Windows / Linux</text>
+<text x="105" y="405" class="cardSub">File Explorer / file manager</text>
+<text x="105" y="434" class="cardMeta">SMB client over ZeroTier</text>
+<rect x="105" y="450" width="112" height="19" rx="9.5" fill="#153e35"/>
+<text x="161" y="464" text-anchor="middle" class="chipText" fill="#78e0b5">PRIVATE ACCESS</text>
+
+<rect x="85" y="565" width="240" height="155" rx="17" class="clientCard"/>
+<circle cx="119" cy="603" r="17" fill="#302d66"/>
+<rect x="111" y="592" width="16" height="22" rx="3" fill="none" stroke="#c5bdff" stroke-width="2"/>
+<path d="M115 609 H123" stroke="#c5bdff" stroke-width="2" stroke-linecap="round"/>
+<text x="147" y="601" class="cardTitle">Browser / Android</text>
+<text x="105" y="645" class="cardSub">SFTPGo Web Client</text>
+<text x="105" y="674" class="cardMeta">Browser-based file access</text>
+<rect x="105" y="690" width="92" height="19" rx="9.5" fill="#29274f"/>
+<text x="151" y="704" text-anchor="middle" class="chipText" fill="#c2baff">WEB ACCESS</text>
+
+<!-- Access network cards -->
+<rect x="420" y="325" width="290" height="155" rx="17" class="privateCard"/>
+<circle cx="456" cy="363" r="17" fill="#155b49"/>
+<circle cx="450" cy="359" r="3.5" fill="#9af0cf"/>
+<circle cx="462" cy="356" r="3.5" fill="#9af0cf"/>
+<circle cx="457" cy="370" r="3.5" fill="#9af0cf"/>
+<path d="M452 359 L460 357 M451 362 L456 368 M460 359 L458 367" stroke="#9af0cf" stroke-width="1.5"/>
+<text x="484" y="361" class="cardTitle">ZeroTier</text>
+<text x="440" y="405" class="cardSub">Authorized private network</text>
+<text x="440" y="434" class="cardMeta">Overlay path for SMB traffic</text>
+<rect x="440" y="450" width="105" height="19" rx="9.5" fill="#0d4c3b"/>
+<text x="492" y="464" text-anchor="middle" class="chipText" fill="#8de7c0">PRIVATE PATH</text>
+
+<rect x="420" y="565" width="290" height="155" rx="17" class="edgeCard"/>
+<circle cx="456" cy="603" r="17" fill="#403d85"/>
+<path d="M444 607 C444 601 449 598 453 599 C456 590 469 594 468 603 C475 605 470 613 464 613 H451 C447 613 444 611 444 607 Z" fill="none" stroke="#d0caff" stroke-width="1.8"/>
+<text x="484" y="601" class="cardTitle">Cloudflare Proxy</text>
+<text x="440" y="645" class="cardSub">files.prakerinsambaf.my.id</text>
+<text x="440" y="674" class="cardMeta">Hostname-specific SSL rule</text>
+<rect x="440" y="690" width="112" height="19" rx="9.5" fill="#38336e"/>
+<text x="496" y="704" text-anchor="middle" class="chipText" fill="#d0caff">FULL (STRICT)</text>
+
+<!-- VPS service cards -->
+<rect x="820" y="325" width="300" height="155" rx="17" class="sambaCard"/>
+<circle cx="858" cy="363" r="17" fill="#165b50"/>
+<path d="M850 354 H866 V359 H850 Z M850 362 H866 V367 H850 Z M850 370 H866 V375 H850 Z" fill="none" stroke="#a9f1d8" stroke-width="1.6"/>
+<text x="887" y="361" class="cardTitle">Samba 4.15.13</text>
+<text x="840" y="405" class="cardSub">Share: [fileshare]</text>
+<text x="840" y="434" class="cardMeta">SMB / TCP 445</text>
+<text x="840" y="457" class="cardMeta">Loopback + ZeroTier interface</text>
+
+<rect x="820" y="565" width="205" height="155" rx="17" class="nginxCard"/>
+<circle cx="856" cy="603" r="17" fill="#1d5078"/>
+<path d="M847 597 H865 V609 H847 Z M851 593 H861 M851 613 H861" fill="none" stroke="#b5e0ff" stroke-width="1.8" stroke-linecap="round"/>
+<text x="884" y="601" class="cardTitle">Nginx 1.18</text>
+<text x="840" y="645" class="cardSub">Origin web server</text>
+<text x="840" y="674" class="cardMeta">TCP 80 / 443</text>
+<text x="840" y="698" class="cardMeta">Let's Encrypt TLS</text>
+
+<rect x="1060" y="565" width="240" height="155" rx="17" class="sftpCard"/>
+<circle cx="1096" cy="603" r="17" fill="#45417d"/>
+<path d="M1088 594 H1100 L1105 599 V613 H1088 Z M1091 603 H1102 M1091 607 H1102" fill="none" stroke="#d4ceff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1124" y="601" class="cardTitle">SFTPGo 2.8.0</text>
+<text x="1080" y="645" class="cardSub">Web file management</text>
+<text x="1080" y="674" class="cardMeta">127.0.0.1:8080</text>
+<text x="1080" y="698" class="cardMeta">Root: /srv/fileshare</text>
+
+<!-- Shared storage -->
+<rect x="1380" y="445" width="315" height="210" rx="20" class="storageCard" filter="url(#shadow)"/>
+<rect x="1410" y="475" width="48" height="38" rx="8" fill="#47427d"/>
+<path d="M1417 486 H1428 L1432 491 H1450 V504 H1417 Z" fill="none" stroke="#d4ceff" stroke-width="2" stroke-linejoin="round"/>
+<text x="1473" y="490" class="chipText" fill="#c8c0ff">SHARED STORAGE</text>
+<text x="1410" y="548" class="cardTitle">/srv/fileshare</text>
+<path d="M1410 565 H1665" stroke="#55518a" stroke-width="1"/>
+<text x="1410" y="594" class="cardSub">Samba share root</text>
+<text x="1410" y="619" class="cardSub">SFTPGo root / home directory</text>
+
+<!-- Connector labels -->
+<rect x="348" y="375" width="62" height="23" rx="11.5" fill="#102d27" stroke="#286e58"/>
+<text x="379" y="391" text-anchor="middle" class="connectorLabel" fill="#8de7c0">PRIVATE</text>
+<rect x="746" y="375" width="70" height="23" rx="11.5" fill="#102d27" stroke="#286e58"/>
+<text x="781" y="391" text-anchor="middle" class="connectorLabel" fill="#8de7c0">SMB 445</text>
+<text x="1250" y="386" class="connectorLabel" fill="#8de7c0">FILE ACCESS</text>
+
+<rect x="348" y="615" width="62" height="23" rx="11.5" fill="#142a42" stroke="#356a92"/>
+<text x="379" y="631" text-anchor="middle" class="connectorLabel" fill="#a9d9ff">HTTPS</text>
+<rect x="746" y="615" width="70" height="23" rx="11.5" fill="#142a42" stroke="#356a92"/>
+<text x="781" y="631" text-anchor="middle" class="connectorLabel" fill="#a9d9ff">443 TLS</text>
+<text x="1038" y="622" text-anchor="middle" class="connectorLabel" fill="#c2baff">HTTP</text>
+<text x="1320" y="670" text-anchor="end" class="connectorLabel" fill="#c2baff">FILE ACCESS</text>
+
+<!-- Footer -->
+<path d="M60 860 H1740" stroke="#29425d" stroke-width="1.2"/>
+<circle cx="78" cy="897" r="5" fill="#4dd6a0"/>
+<text x="94" y="902" class="footerText">Private SMB path</text>
+<circle cx="245" cy="897" r="5" fill="#61b9ff"/>
+<text x="261" y="902" class="footerText">Public web path</text>
+<circle cx="420" cy="897" r="5" fill="#ad9bff"/>
+<text x="436" y="902" class="footerText">Application / storage access</text>
+<text x="1740" y="902" text-anchor="end" class="footerText">Shared directory · non-empty test files visible in both clients</text>
+<text x="60" y="952" class="footerText">Configuration snapshot inspected 27 Dec 2026 · Client listings show 21 B and 15 B test files; content hash verification is still pending.</text>
+</svg>
